@@ -192,21 +192,145 @@
       font-size: 13px; font-weight: 600; color: rgba(255,255,255,.8);
     }
 
-    /* ── Impact ────────────────────────────────────── */
+    /* ── Impact Scoreboard ─────────────────────────── */
     #impact { padding: 100px 0; background: var(--dark2); }
-    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 2px; margin-top: 56px; border: 2px solid rgba(255,255,255,.06); border-radius: 20px; overflow: hidden; }
-    .impact-card {
-      background: var(--dark3); padding: 40px 32px; text-align: center;
-      transition: background .2s;
+
+    .scoreboard {
+      margin-top: 56px;
+      background: #05070A;
+      border-radius: 14px;
+      border: 3px solid #252830;
+      box-shadow:
+        0 0 0 1px #13151C,
+        0 24px 80px rgba(0,0,0,.85),
+        inset 0 1px 0 rgba(255,255,255,.04);
+      overflow: hidden;
+      position: relative;
     }
-    .impact-card:hover { background: rgba(255,107,26,.08); }
-    .impact-icon { font-size: 36px; margin-bottom: 12px; }
-    .impact-num {
+    /* LED dot-matrix texture */
+    .scoreboard::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 7px 7px;
+    }
+    /* Corner rivets */
+    .sb-rivet {
+      position: absolute; width: 10px; height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3a3f4a, #1a1d24);
+      border: 1px solid #0a0c10;
+      z-index: 2;
+    }
+    .sb-rivet.tl { top: 10px; left: 10px; }
+    .sb-rivet.tr { top: 10px; right: 10px; }
+    .sb-rivet.bl { bottom: 44px; left: 10px; }
+    .sb-rivet.br { bottom: 44px; right: 10px; }
+
+    .sb-header {
+      position: relative; z-index: 1;
+      background: linear-gradient(180deg, #0A0D13 0%, #05070A 100%);
+      border-bottom: 2px solid #1A1E28;
+      padding: 14px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sb-title {
       font-family: 'Bebas Neue', cursive;
-      font-size: 56px; color: var(--orange); line-height: 1;
+      font-size: 18px; letter-spacing: .18em;
+      color: var(--orange);
+      text-shadow: 0 0 12px rgba(255,107,26,.6), 0 0 30px rgba(255,107,26,.25);
     }
-    .impact-suffix { font-size: 28px; }
-    .impact-label { color: var(--gray); font-size: 14px; margin-top: 6px; font-weight: 500; }
+    .sb-meta { display: flex; align-items: center; gap: 16px; }
+    .sb-badge {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 13px; letter-spacing: .1em;
+      padding: 4px 12px; border-radius: 4px;
+    }
+    .sb-badge.season {
+      color: var(--gold);
+      background: rgba(255,210,63,.08);
+      border: 1px solid rgba(255,210,63,.2);
+      text-shadow: 0 0 8px rgba(255,210,63,.4);
+    }
+    .sb-clock {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 22px; letter-spacing: .08em;
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(255,210,63,.6), 0 0 24px rgba(255,210,63,.25);
+    }
+
+    .sb-panels {
+      position: relative; z-index: 1;
+      display: flex; align-items: stretch;
+    }
+    .sb-panel {
+      flex: 1; padding: 36px 20px 32px;
+      text-align: center; position: relative;
+    }
+    .sb-panel-label {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 12px; letter-spacing: .14em;
+      color: #4A5060; margin-bottom: 10px;
+    }
+    .sb-panel-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(52px, 7vw, 80px);
+      line-height: 1;
+      color: var(--orange);
+      text-shadow:
+        0 0 6px rgba(255,107,26,1),
+        0 0 18px rgba(255,107,26,.7),
+        0 0 40px rgba(255,107,26,.4),
+        0 0 80px rgba(255,107,26,.15);
+      letter-spacing: .04em;
+    }
+    .sb-panel-num.gold-num {
+      color: var(--gold);
+      text-shadow:
+        0 0 6px rgba(255,210,63,1),
+        0 0 18px rgba(255,210,63,.7),
+        0 0 40px rgba(255,210,63,.3);
+    }
+    .sb-panel-icon { font-size: 20px; margin-top: 10px; opacity: .5; }
+    .sb-vline {
+      width: 2px; align-self: stretch; margin: 16px 0;
+      background: linear-gradient(to bottom, transparent 0%, #252830 25%, #252830 75%, transparent 100%);
+    }
+
+    .sb-ticker {
+      position: relative; z-index: 1;
+      background: #030508;
+      border-top: 2px solid #1A1E28;
+      padding: 9px 32px;
+      display: flex; gap: 40px; overflow: hidden;
+    }
+    .sb-ticker-inner {
+      display: flex; gap: 40px;
+      animation: sb-scroll 20s linear infinite;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .sb-ticker-item {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 12px; letter-spacing: .14em;
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(255,210,63,.4);
+      flex-shrink: 0;
+    }
+    .sb-ticker-dot { color: rgba(255,210,63,.3); }
+    @keyframes sb-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 600px) {
+      .sb-panels { flex-wrap: wrap; }
+      .sb-panel { flex: 0 0 50%; border-bottom: 2px solid #1A1E28; }
+      .sb-panel:nth-child(3) { border-right: 2px solid #1A1E28; }
+      .sb-vline { display: none; }
+      .sb-panel:nth-child(5),
+      .sb-panel:nth-child(7) { border-bottom: none; }
+      .sb-clock { display: none; }
+    }
 
     /* ── Camps ─────────────────────────────────────── */
     #camps { padding: 100px 0; }
@@ -507,28 +631,82 @@
         Every camp, every player, every dollar — it all adds up to real change for real kids.
       </p>
     </div>
-    <div class="impact-grid fade-in" style="margin-top:48px;">
-      <div class="impact-card">
-        <div class="impact-icon">🏀</div>
-        <div class="impact-num" data-count="0" data-suffix="">0</div>
-        <div class="impact-label">Camps Run</div>
+
+    <div class="scoreboard fade-in">
+      <!-- Corner rivets -->
+      <div class="sb-rivet tl"></div>
+      <div class="sb-rivet tr"></div>
+      <div class="sb-rivet bl"></div>
+      <div class="sb-rivet br"></div>
+
+      <!-- Header bar -->
+      <div class="sb-header">
+        <div class="sb-title">⬡ HOOPS FOR GOOD ⬡</div>
+        <div class="sb-meta">
+          <div class="sb-badge season">SEASON 1</div>
+          <div class="sb-clock" id="sbClock">00:00</div>
+        </div>
       </div>
-      <div class="impact-card">
-        <div class="impact-icon">👟</div>
-        <div class="impact-num" data-count="0" data-suffix="">0</div>
-        <div class="impact-label">Kids Who've Played</div>
+
+      <!-- Stat panels -->
+      <div class="sb-panels">
+        <div class="sb-panel">
+          <div class="sb-panel-label">CAMPS RUN</div>
+          <div class="sb-panel-num" data-count="0" data-suffix="">0</div>
+          <div class="sb-panel-icon">🏀</div>
+        </div>
+        <div class="sb-vline"></div>
+        <div class="sb-panel">
+          <div class="sb-panel-label">KIDS PLAYED</div>
+          <div class="sb-panel-num" data-count="0" data-suffix="">0</div>
+          <div class="sb-panel-icon">👟</div>
+        </div>
+        <div class="sb-vline"></div>
+        <div class="sb-panel">
+          <div class="sb-panel-label">RAISED</div>
+          <div class="sb-panel-num gold-num" data-count="0" data-prefix="$" data-suffix="">$0</div>
+          <div class="sb-panel-icon">💰</div>
+        </div>
+        <div class="sb-vline"></div>
+        <div class="sb-panel">
+          <div class="sb-panel-label">ORGS SUPPORTED</div>
+          <div class="sb-panel-num" data-count="2" data-suffix="">0</div>
+          <div class="sb-panel-icon">🌍</div>
+        </div>
       </div>
-      <div class="impact-card">
-        <div class="impact-icon">💰</div>
-        <div class="impact-num" data-count="0" data-prefix="$" data-suffix="">0</div>
-        <div class="impact-label">Raised for Charity</div>
-      </div>
-      <div class="impact-card">
-        <div class="impact-icon">🌍</div>
-        <div class="impact-num" data-count="2" data-suffix="">0</div>
-        <div class="impact-label">Orgs Supported</div>
+
+      <!-- Bottom ticker -->
+      <div class="sb-ticker">
+        <div class="sb-ticker-inner" id="sbTicker">
+          <span class="sb-ticker-item">● SEASON IN PROGRESS</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">100% DONATED TO CHARITY</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">SUPPORTING ZGIRLS</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">EMPOWERING YOUTH THROUGH SPORT</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">DRIVEN BY SOFIA · 7TH GRADE</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">MAKING AN IMPACT ONE CAMP AT A TIME</span>
+          <span class="sb-ticker-dot">◆</span>
+          <!-- duplicate for seamless loop -->
+          <span class="sb-ticker-item">● SEASON IN PROGRESS</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">100% DONATED TO CHARITY</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">SUPPORTING ZGIRLS</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">EMPOWERING YOUTH THROUGH SPORT</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">DRIVEN BY SOFIA · 7TH GRADE</span>
+          <span class="sb-ticker-dot">◆</span>
+          <span class="sb-ticker-item">MAKING AN IMPACT ONE CAMP AT A TIME</span>
+          <span class="sb-ticker-dot">◆</span>
+        </div>
       </div>
     </div>
+
     <p style="text-align:center; color:var(--gray); font-size:13px; margin-top:20px;">
       ✏️ <em>Update the numbers above as each camp wraps up!</em>
     </p>
@@ -919,6 +1097,19 @@
     document.getElementById('signupForm').style.display = 'none'
     document.getElementById('formSuccess').style.display = 'block'
   }
+
+  // ── Scoreboard running clock (counts up, purely decorative)
+  ;(function() {
+    const el = document.getElementById('sbClock')
+    if (!el) return
+    let s = 0
+    setInterval(() => {
+      s++
+      const m = Math.floor(s / 60) % 60
+      const sec = s % 60
+      el.textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0')
+    }, 1000)
+  })()
 
   // ── Close mobile nav on link click
   document.querySelectorAll('#navLinks a').forEach(a => {
